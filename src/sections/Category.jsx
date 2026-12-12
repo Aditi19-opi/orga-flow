@@ -1,58 +1,36 @@
-import f_1 from "../assets/f-1.jpeg";
-import f_2 from "../assets/f-2.jpeg";
-import f_3 from "../assets/f-3.jpeg";
-import f_4 from "../assets/f-4.jpeg";
-import f_5 from "../assets/f-5.jpeg";
-
-import CategoryCard from "../components/CategoryCard";
 import React from "react";
+import { CATEGORIES } from "../data/storeData";
+import CategoryCard from "../components/CategoryCard";
+import SectionHeader from "../components/SectionHeader";
+import Reveal from "../components/Reveal";
 
-const categories = [
-  {
-    id: 1,
-    image: f_1,
-    title: "Romance",
-    desc: "Express love beautifully",
-  },
-  {
-    id: 2,
-    image: f_2,
-    title: "Birthday",
-    desc: "Express love beautifully",
-  },
-  {
-    id: 3,
-    image: f_3,
-    title: "Wedding",
-    desc: "Express love beautifully",
-  },
-  {
-    id: 4,
-    image: f_4,
-    title: "Mother's day",
-    desc: "Express love beautifully",
-  },
-  {
-    id: 5,
-    image: f_5,
-    title: "Spring",
-    desc: "Express love beautifully",
-  },
-];
 const Category = () => {
   return (
-    <section className="p-3 rounded-2xl bg-white mx-auto w-[90%]">
-      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
-        {categories.map((item) => {
-          return (
-            <CategoryCard
-              key={item.id}
-              image={item.image}
-              title={item.title}
-              desc={item.desc}
-            />
-          );
-        })}
+    <section
+      id="categories"
+      className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 md:py-14"
+    >
+      <div className="rounded-3xl bg-white/85 border border-[#e6dfd3] p-5 sm:p-8 shadow-[0_12px_36px_rgba(30,36,27,0.03)]">
+        <Reveal>
+          <SectionHeader
+            eyebrow="Shop by Occasion"
+            title="Curated for every milestone"
+            subtitle="Thoughtfully arranged bouquets tailored to celebrate life's most meaningful moments."
+          />
+        </Reveal>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-5">
+          {CATEGORIES.map((item, idx) => (
+            <Reveal key={item.id} delay={idx * 65} className="h-full">
+              <CategoryCard
+                image={item.image}
+                title={item.title}
+                desc={item.desc}
+                slug={item.slug}
+              />
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

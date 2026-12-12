@@ -1,19 +1,129 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@100..900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@300;400;500;600&display=swap");
 @import "tailwindcss";
 
-body {
-  font-family: "Inter", sans-serif;
-  background-color: #fef9f5;
-  max-width: 2000px;
-  margin: auto;
+@theme {
+  --color-cream: #fef9f5;
+  --color-linen: #f5efe6;
+  --color-olive: #4a5a36;
+  --color-olive-dark: #384628;
+  --color-sage: #d6dbc0;
+  --color-blush: #f7d6d4;
+  --color-ink: #1e241b;
+  --color-ink-muted: #5b6357;
+  --color-gold: #c99d56;
+  --color-border-warm: #e6dfd3;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: "Fraunces", serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    max-width: 2000px;
+    margin: auto;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background-color: #d6dbc0;
+    color: #1e241b;
+  }
+}
+
+/* Custom editorial motion utilities */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes subtlePulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-subtle-pulse {
+  animation: subtlePulse 2.8s ease-in-out infinite;
+}
+
+/* Smooth GPU-friendly reveal states */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-base.reveal-left {
+  transform: translateX(-20px);
+}
+
+.reveal-base.reveal-right {
+  transform: translateX(20px);
+}
+
+.reveal-base.reveal-scale {
+  transform: scale(0.96);
+}
+
+.reveal-base.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float-slow,
+  .animate-subtle-pulse {
+    animation: none !important;
+  }
+
+  .reveal-base,
+  .reveal-base.reveal-left,
+  .reveal-base.reveal-right,
+  .reveal-base.reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

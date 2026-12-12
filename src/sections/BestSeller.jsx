@@ -1,143 +1,106 @@
 import React from "react";
-import bow from "../assets/bow.png";
-import f_8 from "../assets/f-8.jpeg";
-import f_6 from "../assets/f-6.jpeg";
-import f_7 from "../assets/f-7.jpeg";
-import f_9 from "../assets/f-9.jpeg";
-
-import { IoMdArrowDropdown } from "react-icons/io";
+import { Link } from "react-router-dom";
+import { ArrowRight, Sparkles } from "lucide-react";
+import { FINISHING_TOUCHES, PRODUCTS } from "../data/storeData";
+import { useStore } from "../context/StoreContext";
 import ProductCard from "../components/ProductCard";
 import PersonalizedCard from "../components/PersonalizedCard";
-
-const products = [
-  {
-    id: 1,
-    image: f_8,
-    collection: "SIGNATURE COLLECTION",
-    title: "Blush Serenity",
-    price: "6,490 ₽",
-  },
-  {
-    id: 2,
-    image: f_6,
-    collection: "PREMIUM COLLECTION",
-    title: "Garden Romance",
-    price: "7,290 ₽",
-  },
-  {
-    id: 3,
-    image: f_7,
-    collection: "SIGNATURE COLLECTION",
-    title: "Blush Serenity",
-    price: "6,490 ₽",
-  },
-  {
-    id: 4,
-    image: f_9,
-    collection: "SIGNATURE COLLECTION",
-    title: "Blush Serenity",
-    price: "6,490 ₽",
-  },
-];
-
-const personal = [
-  {
-    id: 1,
-    image: bow,
-    title: "Wraps",
-  },
-  {
-    id: 2,
-    image: bow,
-    title: "Wraps",
-  },
-  {
-    id: 3,
-    image: bow,
-    title: "Wraps",
-  },
-  {
-    id: 4,
-    image: bow,
-    title: "Wraps",
-  },
-  {
-    id: 5,
-    image: bow,
-    title: "Wraps",
-  },
-  {
-    id: 6,
-    image: bow,
-    title: "Wraps",
-  },
-  {
-    id: 7,
-    image: bow,
-    title: "Wraps",
-  },
-];
+import SectionHeader from "../components/SectionHeader";
+import Reveal from "../components/Reveal";
 
 const BestSeller = () => {
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-[2fr] lg:grid-cols-[3fr_1fr]  gap-6 mx-auto w-[90%] mt-4">
-      {/* left */}
-      <div>
-        <div className="flex md:justify-start justify-between gap-4 items-center md:-ml-5">
-          <h1 className="text-[22px] font-light">Best Sellers</h1>
-          <div className="flex justify-center gap-2 items-center">
-            <button className="text-[12px] font-light">
-              view all bouquets
-            </button>
-            <IoMdArrowDropdown />
-          </div>
-        </div>
+  const { selectedTouchId, setSelectedTouchId, selectedTouch } = useStore();
+  const featuredProducts = PRODUCTS.filter((p) => p.bestSeller);
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {products.map((item) => {
-            return (
-              <ProductCard
+  return (
+    <section
+      id="best-sellers"
+      className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 md:py-12 space-y-10"
+    >
+      {/* BEST SELLERS 4-COLUMN GRID */}
+      <div>
+        <Reveal>
+          <SectionHeader
+            eyebrow="Most Loved Arrangements"
+            title="Best Sellers"
+            subtitle="Hand-crafted seasonal favorites chosen by our florists."
+            className="mb-6"
+            action={
+              <Link
+                to="/collections"
+                className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#e6dfd3] hover:border-[#4a5a36] text-[12px] font-medium text-[#1e241b] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4a5a36]"
+              >
+                <span>View all bouquets</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#4a5a36] transition-transform duration-200 group-hover:translate-x-0.5" />
+              </Link>
+            }
+          />
+        </Reveal>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {featuredProducts.map((item, idx) => (
+            <Reveal key={item.id} delay={idx * 70} className="h-full">
+              <ProductCard product={item} />
+            </Reveal>
+          ))}
+        </div>
+      </div>
+
+      {/* FULL-WIDTH MAKE IT PERSONAL STUDIO STRIP */}
+      <Reveal delay={100}>
+        <aside
+          id="personalize"
+          className="rounded-3xl bg-white border border-[#e6dfd3] p-5 sm:p-7 shadow-[0_12px_36px_rgba(30,36,27,0.04)]"
+        >
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#e6dfd3]">
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-[#50603b] mb-1">
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Finishing Touches</span>
+              </div>
+              <h2 className="text-[24px] sm:text-[26px] font-normal text-[#1e241b] leading-tight">
+                Make it personal
+              </h2>
+              <p className="mt-1 text-[13px] sm:text-[14px] font-light text-[#5b6357]">
+                Select a signature wrap, ribbon, or keepsake to include with
+                your bouquet.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              {selectedTouch && (
+                <div className="inline-flex items-center gap-2 rounded-full bg-[#f5efe6] px-3.5 py-1.5 text-[12px]">
+                  <span className="text-[#5b6357]">Active:</span>
+                  <span className="font-medium text-[#4a5a36]">
+                    {selectedTouch.title} ({selectedTouch.priceLabel})
+                  </span>
+                </div>
+              )}
+              <Link
+                to="/gifts"
+                className="group inline-flex items-center gap-1.5 text-[12px] font-medium text-[#4a5a36] hover:text-[#384628] transition-colors"
+              >
+                <span>Open Gifts Studio</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+            {FINISHING_TOUCHES.map((item) => (
+              <PersonalizedCard
                 key={item.id}
                 image={item.image}
-                collection={item.collection}
                 title={item.title}
-                price={item.price}
+                priceLabel={item.priceLabel}
+                selected={selectedTouchId === item.id}
+                onSelect={() => setSelectedTouchId(item.id)}
               />
-            );
-          })}
-        </div>
-      </div>
-      {/* right */}
-      <div className="lg:border-l-amber-400 lg:border-l lg:pl-3 pl-0 mt-6 lg:mt-0">
-        <h2 className="text-[18px] md:text-[20px] font-light">
-          Make it personal
-        </h2>
-        <p className="font-light text-[15px]">
-          Add the perfect finishing touch
-        </p>
-        {/* First Row */}
-        <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-3 gap-5 mt-3">
-          {personal.slice(0, 3).map((item) => (
-            <PersonalizedCard
-              key={item.id}
-              image={item.image}
-              title={item.title}
-            />
-          ))}
-        </div>
-
-        {/* Second Row */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1.5 mt-3">
-          {personal.slice(3).map((item) => (
-            <PersonalizedCard
-              key={item.id}
-              image={item.image}
-              title={item.title}
-            />
-          ))}
-        </div>
-      </div>
-    </div>
+            ))}
+          </div>
+        </aside>
+      </Reveal>
+    </section>
   );
 };
 

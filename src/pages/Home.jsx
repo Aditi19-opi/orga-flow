@@ -1,21 +1,18 @@
 import React from "react";
-import Navbar from "../components/Navbar";
+import Layout from "../components/Layout";
 import Hero from "../components/Hero";
-import Category from "../sections/category";
+import Category from "../sections/Category";
 import BestSeller from "../sections/BestSeller";
 import Features from "../components/Features";
-import Footer from "../components/Footer";
 
 const Home = () => {
   return (
-    <>
-      <Navbar />
+    <Layout>
       <Hero />
-      <Category/>
-      <BestSeller/>
-      <Features/>
-      <Footer/>
-    </>
+      <Category />
+      <BestSeller />
+      <Features />
+    </Layout>
   );
 };
 
