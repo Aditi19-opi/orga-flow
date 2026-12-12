@@ -4,6 +4,7 @@ import { Flower2, Leaf, Recycle } from "lucide-react";
 import Layout from "../components/Layout";
 import Reveal from "../components/Reveal";
 import bigflowerImage from "../assets/bigflowerImage.jpg";
+import { ATELIER_CRAFT_STORIES } from "../data/storeData";
 
 const PILLARS = [
   {
@@ -26,7 +27,7 @@ const PILLARS = [
 const About = () => {
   return (
     <Layout>
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 md:py-16 space-y-14">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 md:py-16 space-y-16">
         <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-10 items-center">
           <Reveal>
             <p className="font-editorial italic text-[16px] text-[#4a5a36]">
@@ -67,6 +68,7 @@ const About = () => {
           </Reveal>
         </div>
 
+        {/* Sourcing Pillars */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {PILLARS.map((pillar, idx) => {
             const IconComp = pillar.icon;
@@ -86,6 +88,46 @@ const About = () => {
               </Reveal>
             );
           })}
+        </div>
+
+        {/* Craftsmanship Visual Gallery */}
+        <div>
+          <div className="mb-6">
+            <p className="font-editorial italic text-[16px] text-[#4a5a36]">
+              Inside the Studio
+            </p>
+            <h2 className="text-[28px] sm:text-[32px] font-normal text-[#1e241b]">
+              How every bouquet comes together
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {ATELIER_CRAFT_STORIES.map((story) => (
+              <article
+                key={story.id}
+                className="rounded-3xl overflow-hidden bg-white border border-[#e6dfd3] shadow-xs"
+              >
+                <div className="aspect-[16/11] bg-[#f5efe6] overflow-hidden">
+                  <img
+                    src={story.image}
+                    alt={story.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="p-6">
+                  <p className="text-[11px] uppercase tracking-wider text-[#4a5a36] font-medium">
+                    {story.tag}
+                  </p>
+                  <h3 className="mt-1 text-[20px] font-normal text-[#1e241b]">
+                    {story.title}
+                  </h3>
+                  <p className="mt-2 text-[13px] text-[#5b6357] leading-relaxed">
+                    {story.desc}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
     </Layout>

@@ -1,4 +1,6 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { CATEGORIES } from "../data/storeData";
 import CategoryCard from "../components/CategoryCard";
 import SectionHeader from "../components/SectionHeader";
@@ -16,12 +18,21 @@ const Category = () => {
             eyebrow="Shop by Occasion"
             title="Curated for every milestone"
             subtitle="Thoughtfully arranged bouquets tailored to celebrate life's most meaningful moments."
+            action={
+              <Link
+                to="/occasions"
+                className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#fef9f5] border border-[#e6dfd3] hover:border-[#4a5a36] text-[12px] font-medium text-[#1e241b] transition-colors"
+              >
+                <span>Occasions guide</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#4a5a36] transition-transform duration-200 group-hover:translate-x-0.5" />
+              </Link>
+            }
           />
         </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
           {CATEGORIES.map((item, idx) => (
-            <Reveal key={item.id} delay={idx * 65} className="h-full">
+            <Reveal key={item.id} delay={idx * 55} className="h-full">
               <CategoryCard
                 image={item.image}
                 title={item.title}

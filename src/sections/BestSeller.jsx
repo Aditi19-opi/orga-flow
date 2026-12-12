@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { FINISHING_TOUCHES, PRODUCTS } from "../data/storeData";
@@ -8,38 +8,75 @@ import PersonalizedCard from "../components/PersonalizedCard";
 import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
 
+const TAB_FILTERS = [
+  { key: "featured", label: "All Favorites" },
+  { key: "SIGNATURE", label: "Signature" },
+  { key: "PREMIUM", label: "Premium" },
+  { key: "SEASONAL", label: "Seasonal" },
+  { key: "BRIDAL", label: "Bridal" },
+];
+
 const BestSeller = () => {
+  const [activeTab, setActiveTab] = useState("featured");
   const { selectedTouchId, setSelectedTouchId, selectedTouch } = useStore();
-  const featuredProducts = PRODUCTS.filter((p) => p.bestSeller);
+
+  const displayedProducts = useMemo(() => {
+    const favorites = PRODUCTS.filter((p) => p.bestSeller);
+    if (activeTab === "featured") return favorites;
+    return PRODUCTS.filter((p) =>
+      p.collection.toUpperCase().includes(activeTab)
+    ).slice(0, 6);
+  }, [activeTab]);
 
   return (
     <section
       id="best-sellers"
       className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 md:py-12 space-y-10"
     >
-      {/* BEST SELLERS 4-COLUMN GRID */}
+      {/* BEST SELLERS SHOWCASE */}
       <div>
         <Reveal>
           <SectionHeader
             eyebrow="Most Loved Arrangements"
-            title="Best Sellers"
-            subtitle="Hand-crafted seasonal favorites chosen by our florists."
-            className="mb-6"
+            title="Best Sellers &amp; Atelier Picks"
+            subtitle="Hand-crafted seasonal favorites chosen daily by our Moscow florists."
+            className="mb-5"
             action={
               <Link
                 to="/collections"
                 className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#e6dfd3] hover:border-[#4a5a36] text-[12px] font-medium text-[#1e241b] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4a5a36]"
               >
-                <span>View all bouquets</span>
+                <span>View all {PRODUCTS.length} items</span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#4a5a36] transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
             }
           />
         </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {featuredProducts.map((item, idx) => (
-            <Reveal key={item.id} delay={idx * 70} className="h-full">
+        {/* Collection Quick Tabs */}
+        <div className="flex flex-wrap items-center gap-2 mb-6">
+          {TAB_FILTERS.map((tab) => {
+            const active = activeTab === tab.key;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => setActiveTab(tab.key)}
+                className={`px-4 py-1.5 rounded-full text-[12px] font-medium transition-all duration-200 ${
+                  active
+                    ? "bg-[#4a5a36] text-white shadow-xs"
+                    : "bg-white border border-[#e6dfd3] text-[#1e241b] hover:border-[#4a5a36]"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {displayedProducts.map((item, idx) => (
+            <Reveal key={item.id} delay={idx * 60} className="h-full">
               <ProductCard product={item} />
             </Reveal>
           ))}

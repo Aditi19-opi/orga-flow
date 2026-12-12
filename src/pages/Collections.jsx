@@ -4,22 +4,25 @@ import { SlidersHorizontal, X } from "lucide-react";
 import Layout from "../components/Layout";
 import ProductCard from "../components/ProductCard";
 import Reveal from "../components/Reveal";
-import { PRODUCTS } from "../data/storeData";
+import { CATEGORIES, PRODUCTS } from "../data/storeData";
 
 const FILTERS = [
-  { key: "all", label: "All Bouquets" },
+  { key: "all", label: "All Collections" },
   { key: "signature", label: "Signature" },
   { key: "premium", label: "Premium" },
   { key: "seasonal", label: "Seasonal" },
   { key: "bridal", label: "Bridal & Bespoke" },
+  { key: "gifts", label: "Gifts & Sets" },
 ];
 
 const Collections = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialFilter = searchParams.get("collection") || "all";
+  const initialOccasion = searchParams.get("occasion") || "all";
   const queryParam = searchParams.get("q") || "";
 
   const [activeFilter, setActiveFilter] = useState(initialFilter);
+  const [activeOccasion, setActiveOccasion] = useState(initialOccasion);
   const [sortBy, setSortBy] = useState("featured");
 
   const filteredProducts = useMemo(() => {
@@ -29,6 +32,10 @@ const Collections = () => {
       list = list.filter((item) =>
         item.collection.toLowerCase().includes(activeFilter.toLowerCase())
       );
+    }
+
+    if (activeOccasion !== "all") {
+      list = list.filter((item) => item.occasion === activeOccasion);
     }
 
     if (queryParam.trim()) {
@@ -49,16 +56,21 @@ const Collections = () => {
     }
 
     return list;
-  }, [activeFilter, queryParam, sortBy]);
+  }, [activeFilter, activeOccasion, queryParam, sortBy]);
 
   const handleFilterClick = (key) => {
     setActiveFilter(key);
     const next = new URLSearchParams(searchParams);
-    if (key === "all") {
-      next.delete("collection");
-    } else {
-      next.set("collection", key);
-    }
+    if (key === "all") next.delete("collection");
+    else next.set("collection", key);
+    setSearchParams(next);
+  };
+
+  const handleOccasionChange = (slug) => {
+    setActiveOccasion(slug);
+    const next = new URLSearchParams(searchParams);
+    if (slug === "all") next.delete("occasion");
+    else next.set("occasion", slug);
     setSearchParams(next);
   };
 
@@ -83,13 +95,14 @@ const Collections = () => {
                   Curated Collections
                 </h1>
                 <p className="mt-2 text-[14px] sm:text-[15px] text-[#5b6357] max-w-2xl">
-                  Explore hand-tied signature bouquets, grand premium
-                  compositions, and fresh market arrangements crafted daily.
+                  Explore {PRODUCTS.length} hand-tied signature bouquets, lush
+                  peony and dahlia arrangements, architectural bridal florals,
+                  and keepsake sets.
                 </p>
               </div>
               <span className="inline-flex items-center px-4 py-2 rounded-full bg-white border border-[#e6dfd3] text-[12px] font-medium text-[#384628] w-fit tabular-nums">
                 {filteredProducts.length}{" "}
-                {filteredProducts.length === 1 ? "bouquet" : "bouquets"} shown
+                {filteredProducts.length === 1 ? "item" : "items"} shown
               </span>
             </div>
           </Reveal>
@@ -131,6 +144,20 @@ const Collections = () => {
               </button>
             )}
 
+            <select
+              aria-label="Filter by occasion"
+              value={activeOccasion}
+              onChange={(e) => handleOccasionChange(e.target.value)}
+              className="bg-white border border-[#e6dfd3] rounded-full px-3.5 py-1.5 text-[12px] font-medium text-[#1e241b] focus:outline-none cursor-pointer"
+            >
+              <option value="all">Occasion: All</option>
+              {CATEGORIES.map((c) => (
+                <option key={c.slug} value={c.slug}>
+                  {c.title}
+                </option>
+              ))}
+            </select>
+
             <div className="inline-flex items-center gap-2 bg-white border border-[#e6dfd3] rounded-full px-3.5 py-1.5">
               <SlidersHorizontal className="w-3.5 h-3.5 text-[#5b6357]" />
               <label htmlFor="sort-bouquets" className="sr-only">
@@ -151,9 +178,9 @@ const Collections = () => {
         </div>
 
         {filteredProducts.length > 0 ? (
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {filteredProducts.map((item, idx) => (
-              <Reveal key={item.id} delay={idx * 45} className="h-full">
+              <Reveal key={item.id} delay={(idx % 4) * 50} className="h-full">
                 <ProductCard product={item} />
               </Reveal>
             ))}
@@ -171,6 +198,7 @@ const Collections = () => {
               type="button"
               onClick={() => {
                 setActiveFilter("all");
+                setActiveOccasion("all");
                 setSearchParams({});
               }}
               className="mt-5 px-6 py-2.5 rounded-full bg-[#4a5a36] text-white text-[13px] font-medium hover:bg-[#384628] transition-colors"

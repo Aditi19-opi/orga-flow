@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Calendar, CheckCircle2, Sparkles } from "lucide-react";
+import { Calendar, Check, CheckCircle2, Sparkles } from "lucide-react";
 import Layout from "../components/Layout";
 import Reveal from "../components/Reveal";
 import { WEDDING_SUITES } from "../data/storeData";
@@ -22,6 +22,12 @@ const TIMELINE = [
   },
 ];
 
+const BRIDAL_PALETTES = [
+  { name: "Ivory & Olive", swatches: ["#F7F3EB", "#DFDAD0", "#556445"] },
+  { name: "Blush Peony", swatches: ["#F4D4D0", "#E48D88", "#657452"] },
+  { name: "Autumn Velvet", swatches: ["#6E212E", "#C99D56", "#384628"] },
+];
+
 const Weddings = () => {
   const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState("");
@@ -38,7 +44,7 @@ const Weddings = () => {
     <Layout>
       {/* Atmospheric Atelier Banner */}
       <section className="bg-[#384628] text-[#fef9f5]">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 md:py-20">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 md:py-20 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <Reveal>
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-[#d6dbc0] mb-3">
@@ -52,12 +58,33 @@ const Weddings = () => {
                 </span>
               </h1>
               <p className="mt-4 text-[15px] text-[#e6dfd3] leading-relaxed">
-                From intimate architectural bouquets to full dining tablescapes,
-                our studio designs living botanical compositions tailored to your
-                celebration.
+                From cascading phalaenopsis orchid bouquets to candlelit dining
+                tablescapes, our studio designs living botanical compositions
+                tailored to your celebration.
               </p>
             </div>
           </Reveal>
+
+          {/* Bridal Palette Preview */}
+          <div className="flex flex-wrap gap-3">
+            {BRIDAL_PALETTES.map((pal) => (
+              <div
+                key={pal.name}
+                className="rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15 px-4 py-3"
+              >
+                <p className="text-[11px] text-[#d6dbc0] mb-1.5">{pal.name}</p>
+                <div className="flex items-center gap-1.5">
+                  {pal.swatches.map((hex) => (
+                    <span
+                      key={hex}
+                      style={{ backgroundColor: hex }}
+                      className="w-4 h-4 rounded-full border border-white/30"
+                    />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -88,6 +115,20 @@ const Weddings = () => {
                       {suite.desc}
                     </p>
                   </div>
+
+                  {suite.includes && (
+                    <ul className="pt-4 border-t border-[#e6dfd3] space-y-1.5">
+                      {suite.includes.map((inc) => (
+                        <li
+                          key={inc}
+                          className="flex items-center gap-2 text-[12px] text-[#1e241b]"
+                        >
+                          <Check className="w-3.5 h-3.5 text-[#4a5a36] shrink-0" />
+                          <span>{inc}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </article>
             </Reveal>
@@ -191,7 +232,7 @@ const Weddings = () => {
                     rows={3}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Ivory garden roses, olive branches, candlelit reception..."
+                    placeholder="White phalaenopsis orchids, ivory garden roses, olive branches..."
                     className="w-full rounded-xl border border-[#ded6c8] bg-[#fef9f5] px-4 py-2.5 text-[14px] focus:outline-none focus:border-[#4a5a36] resize-none"
                   />
                 </div>

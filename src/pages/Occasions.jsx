@@ -30,8 +30,8 @@ const Occasions = () => {
             Bouquets by Occasion
           </h1>
           <p className="mt-2 text-[14px] sm:text-[15px] text-[#5b6357] max-w-2xl">
-            Select a celebration to discover tailored palettes, seasonal stems,
-            and florist gifting advice.
+            Select a celebration to discover curated color palettes, seasonal
+            stem varieties, and florist gifting advice.
           </p>
         </Reveal>
 
@@ -68,17 +68,31 @@ const Occasions = () => {
 
           <div className="p-6 sm:p-10 flex flex-col justify-between gap-6">
             <div>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f7d6d4]/70 text-[#384628] text-[11px] font-medium uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>{activeCategory.mood}</span>
-              </span>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f7d6d4]/70 text-[#384628] text-[11px] font-medium uppercase tracking-wider">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>{activeCategory.mood}</span>
+                </span>
+
+                {activeCategory.palette && (
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[11px] text-[#5b6357]">Palette:</span>
+                    {activeCategory.palette.map((hex) => (
+                      <span
+                        key={hex}
+                        style={{ backgroundColor: hex }}
+                        className="w-4 h-4 rounded-full border border-black/10"
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
 
               <h2 className="mt-4 text-[28px] sm:text-[34px] font-normal text-[#1e241b]">
                 {activeCategory.title} Arrangements
               </h2>
               <p className="mt-2 text-[15px] text-[#5b6357] leading-relaxed">
-                {activeCategory.desc}. Thoughtfully composed to match the mood
-                of the moment.
+                {activeCategory.desc}. {activeCategory.etiquette}
               </p>
 
               <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-5 border-t border-[#e6dfd3]">
@@ -110,10 +124,10 @@ const Occasions = () => {
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                to="/collections"
+                to={`/collections?occasion=${activeCategory.slug}`}
                 className="inline-flex items-center gap-2 border border-[#e6dfd3] hover:border-[#4a5a36] text-[#1e241b] text-[13px] font-medium px-6 py-3 rounded-full transition-colors"
               >
-                Browse all stems
+                Filter in catalog
               </Link>
             </div>
           </div>
@@ -124,7 +138,7 @@ const Occasions = () => {
           <h2 className="text-[24px] sm:text-[28px] font-normal text-[#1e241b] mb-6">
             Recommended for {activeCategory.title}
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {displayedBouquets.map((item) => (
               <ProductCard key={item.id} product={item} />
             ))}

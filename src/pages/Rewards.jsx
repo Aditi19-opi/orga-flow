@@ -4,7 +4,7 @@ import { Award, CheckCircle2, Gift, Sparkles } from "lucide-react";
 import Layout from "../components/Layout";
 import Reveal from "../components/Reveal";
 import giftbox from "../assets/gift-box.png";
-import { REWARD_TIERS } from "../data/storeData";
+import { REWARD_TIERS, REWARD_WAYS } from "../data/storeData";
 
 const Rewards = () => {
   const [joined, setJoined] = useState(false);
@@ -63,6 +63,37 @@ const Rewards = () => {
             </div>
           </div>
         </Reveal>
+
+        {/* Ways to Earn */}
+        <div>
+          <div className="mb-6">
+            <p className="font-editorial italic text-[16px] text-[#4a5a36]">
+              How It Works
+            </p>
+            <h2 className="text-[28px] sm:text-[32px] font-normal text-[#1e241b]">
+              Simple ways to collect Bloom Points
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {REWARD_WAYS.map((way) => (
+              <div
+                key={way.title}
+                className="rounded-3xl bg-[#f5efe6] border border-[#e6dfd3] p-6 space-y-2"
+              >
+                <span className="inline-block px-3 py-1 rounded-full bg-white text-[#4a5a36] text-[11px] font-semibold">
+                  {way.points}
+                </span>
+                <h3 className="text-[19px] font-medium text-[#1e241b] pt-1">
+                  {way.title}
+                </h3>
+                <p className="text-[13px] text-[#5b6357] leading-relaxed">
+                  {way.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
 
         {/* Membership Tiers */}
         <div>

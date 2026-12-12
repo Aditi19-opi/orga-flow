@@ -52,9 +52,9 @@ const NAV_ITEMS = [
         to: "/occasions/birthday",
       },
       {
-        title: "Mother's Day & Spring",
-        desc: "Pastel bouquets & fresh market greens",
-        to: "/occasions/mothers-day",
+        title: "Mother's Day & Gratitude",
+        desc: "Blush peonies, lavender & market greens",
+        to: "/occasions/gratitude",
       },
     ],
   },

@@ -1,6 +1,13 @@
 import React, { useState } from "react";
-import { CheckCircle2, ChevronDown, Clock, ShieldCheck, Truck } from "lucide-react";
+import {
+  CheckCircle2,
+  ChevronDown,
+  Clock,
+  ShieldCheck,
+  Truck,
+} from "lucide-react";
 import Layout from "../components/Layout";
+import { STEM_CARE_STEPS } from "../data/storeData";
 
 const FAQS = [
   {
@@ -27,7 +34,7 @@ const CustomerCare = () => {
 
   return (
     <Layout>
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 md:py-14 space-y-12">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 md:py-14 space-y-14">
         <div>
           <p className="font-editorial italic text-[16px] text-[#4a5a36]">
             Customer Care
@@ -78,6 +85,34 @@ const CustomerCare = () => {
                 Backed by our quality promise on every stem and hand-tied wrap.
               </p>
             </div>
+          </div>
+        </div>
+
+        {/* 4-Step Stem Care Guide */}
+        <div className="rounded-3xl bg-[#f5efe6] border border-[#e6dfd3] p-6 sm:p-8">
+          <p className="font-editorial italic text-[16px] text-[#4a5a36]">
+            Botanical Care Ritual
+          </p>
+          <h2 className="mt-1 text-[26px] font-normal text-[#1e241b]">
+            Four steps for lasting blooms
+          </h2>
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {STEM_CARE_STEPS.map((st) => (
+              <div
+                key={st.step}
+                className="rounded-2xl bg-white border border-[#e6dfd3] p-5"
+              >
+                <span className="font-display text-[22px] text-[#4a5a36] font-light">
+                  {st.step}
+                </span>
+                <h3 className="mt-2 text-[16px] font-medium text-[#1e241b]">
+                  {st.title}
+                </h3>
+                <p className="mt-1.5 text-[13px] text-[#5b6357] leading-relaxed">
+                  {st.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
 

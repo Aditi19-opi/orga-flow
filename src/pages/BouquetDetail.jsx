@@ -2,22 +2,29 @@ import React, { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   ChevronRight,
+  Clock,
   Flower2,
   Heart,
   Minus,
   Plus,
   ShieldCheck,
   ShoppingBag,
+  Sparkles,
   Truck,
 } from "lucide-react";
 import Layout from "../components/Layout";
 import ProductCard from "../components/ProductCard";
-import { FINISHING_TOUCHES, PRODUCTS } from "../data/storeData";
+import {
+  BOUQUET_SIZES,
+  FINISHING_TOUCHES,
+  PRODUCTS,
+} from "../data/storeData";
 import { useStore } from "../context/StoreContext";
 
 const BouquetDetail = () => {
   const { id } = useParams();
   const [quantity, setQuantity] = useState(1);
+  const [selectedSize, setSelectedSize] = useState("signature");
   const [careOpen, setCareOpen] = useState(true);
 
   const {
@@ -34,8 +41,29 @@ const BouquetDetail = () => {
     PRODUCTS.find((p) => String(p.id) === String(id) || p.slug === id) ||
     PRODUCTS[0];
 
+  const activeSizeObj =
+    BOUQUET_SIZES.find((s) => s.key === selectedSize) || BOUQUET_SIZES[1];
+  const adjustedPriceValue = Math.max(
+    1200,
+    product.priceValue + activeSizeObj.delta
+  );
+  const adjustedPriceLabel = `${adjustedPriceValue.toLocaleString("en-US")} ₽`;
+
   const related = PRODUCTS.filter((p) => p.id !== product.id).slice(0, 3);
   const isLiked = wishlist.includes(product.id);
+
+  const handleAdd = () => {
+    const sizedProduct = {
+      ...product,
+      title:
+        activeSizeObj.key === "signature"
+          ? product.title
+          : `${product.title} (${activeSizeObj.label})`,
+      price: adjustedPriceLabel,
+      priceValue: adjustedPriceValue,
+    };
+    addToCart(sizedProduct, quantity, selectedTouch.title);
+  };
 
   return (
     <Layout>
@@ -63,7 +91,7 @@ const BouquetDetail = () => {
         <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-8 lg:gap-14 items-start">
           {/* Left: Framed Photo */}
           <div className="lg:sticky lg:top-28 rounded-3xl overflow-hidden bg-white border border-[#e6dfd3] p-3 shadow-[0_18px_46px_rgba(30,36,27,0.06)]">
-            <div className="relative aspect-[4/4.4] w-full overflow-hidden rounded-2xl bg-[#f5efe6]">
+            <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-2xl bg-[#f5efe6]">
               <img
                 src={product.image}
                 alt={product.title}
@@ -78,27 +106,101 @@ const BouquetDetail = () => {
           {/* Right: Composition & Add to Bag */}
           <div className="flex flex-col gap-6">
             <div className="pb-5 border-b border-[#e6dfd3]">
-              <p className="font-editorial italic text-[16px] text-[#4a5a36]">
-                {product.stems}
-              </p>
+              <div className="flex items-center justify-between gap-4">
+                <p className="font-editorial italic text-[16px] text-[#4a5a36]">
+                  {product.stems}
+                </p>
+                {product.palette && (
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[11px] text-[#5b6357]">Palette:</span>
+                    {product.palette.map((hex) => (
+                      <span
+                        key={hex}
+                        style={{ backgroundColor: hex }}
+                        className="w-3.5 h-3.5 rounded-full border border-black/15"
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+
               <h1 className="mt-1 text-[32px] sm:text-[40px] font-normal text-[#1e241b] leading-tight">
                 {product.title}
               </h1>
               <p className="mt-3 text-[24px] font-semibold text-[#1e241b] tabular-nums">
-                {product.price}
+                {adjustedPriceLabel}
               </p>
               <p className="mt-4 text-[15px] text-[#5b6357] leading-relaxed">
                 {product.description}
               </p>
-              <p className="mt-2 text-[12px] text-[#4a5a36] font-medium">
-                {product.sizeNote}
-              </p>
+            </div>
+
+            {/* Botanical Specifications Grid */}
+            <div className="grid grid-cols-3 gap-3">
+              <div className="rounded-2xl bg-white border border-[#e6dfd3] p-3.5">
+                <div className="flex items-center gap-1.5 text-[11px] text-[#5b6357]">
+                  <Clock className="w-3.5 h-3.5 text-[#4a5a36]" />
+                  <span>Vase Life</span>
+                </div>
+                <p className="mt-1 text-[13px] font-medium text-[#1e241b]">
+                  {product.vaseLife || "7–9 days"}
+                </p>
+              </div>
+              <div className="rounded-2xl bg-white border border-[#e6dfd3] p-3.5">
+                <div className="flex items-center gap-1.5 text-[11px] text-[#5b6357]">
+                  <Sparkles className="w-3.5 h-3.5 text-[#4a5a36]" />
+                  <span>Fragrance</span>
+                </div>
+                <p className="mt-1 text-[13px] font-medium text-[#1e241b]">
+                  {product.fragrance || "Soft floral"}
+                </p>
+              </div>
+              <div className="rounded-2xl bg-white border border-[#e6dfd3] p-3.5">
+                <div className="flex items-center gap-1.5 text-[11px] text-[#5b6357]">
+                  <Flower2 className="w-3.5 h-3.5 text-[#4a5a36]" />
+                  <span>Proportion</span>
+                </div>
+                <p className="mt-1 text-[13px] font-medium text-[#1e241b]">
+                  {activeSizeObj.label}
+                </p>
+              </div>
+            </div>
+
+            {/* Bouquet Size Tier */}
+            <div>
+              <h2 className="text-[14px] font-medium text-[#1e241b] mb-2.5">
+                Bouquet Proportion
+              </h2>
+              <div className="grid grid-cols-3 gap-2.5">
+                {BOUQUET_SIZES.map((sz) => {
+                  const active = sz.key === selectedSize;
+                  return (
+                    <button
+                      key={sz.key}
+                      type="button"
+                      onClick={() => setSelectedSize(sz.key)}
+                      className={`rounded-2xl border p-3 text-left transition-all ${
+                        active
+                          ? "bg-[#fef9f5] border-[#4a5a36] ring-1 ring-[#4a5a36]"
+                          : "bg-white border-[#e6dfd3] hover:border-[#4a5a36]"
+                      }`}
+                    >
+                      <p className="text-[13px] font-medium text-[#1e241b]">
+                        {sz.label}
+                      </p>
+                      <p className="text-[11px] text-[#5b6357] mt-0.5">
+                        {sz.stemNote}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             {/* Select Finishing Touch */}
             <div>
-              <div className="flex items-center justify-between mb-3">
-                <h2 className="text-[15px] font-medium text-[#1e241b]">
+              <div className="flex items-center justify-between mb-2.5">
+                <h2 className="text-[14px] font-medium text-[#1e241b]">
                   Select Finishing Touch
                 </h2>
                 <span className="text-[12px] text-[#5b6357]">
@@ -127,7 +229,7 @@ const BouquetDetail = () => {
             </div>
 
             {/* Quantity & Action Row */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <div className="inline-flex items-center bg-white border border-[#e6dfd3] rounded-full p-1">
                 <button
                   type="button"
@@ -152,11 +254,11 @@ const BouquetDetail = () => {
 
               <button
                 type="button"
-                onClick={() => addToCart(product, quantity, selectedTouch.title)}
+                onClick={handleAdd}
                 className="flex-1 min-w-[200px] inline-flex items-center justify-center gap-2.5 bg-[#4a5a36] hover:bg-[#384628] text-white text-[14px] font-medium py-3.5 px-7 rounded-full shadow-sm active:scale-[0.98] transition-all duration-200"
               >
                 <ShoppingBag className="w-4 h-4" />
-                <span>Add to bag</span>
+                <span>Add to bag &bull; {adjustedPriceLabel}</span>
               </button>
 
               <button
@@ -228,7 +330,7 @@ const BouquetDetail = () => {
               View full catalog
             </Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {related.map((item) => (
               <ProductCard key={item.id} product={item} />
             ))}
